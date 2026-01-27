@@ -1,5 +1,4 @@
 #include <Arduino.h>
-#include <Arduino.h>
 #include <ESP8266WiFi.h>
 #include <ESP8266HTTPClient.h>
 #include <Wire.h>
@@ -7,21 +6,21 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 
-// -------- WiFi --------
-const char* ssid = "Robotics Institute of Kenya";
-const char* password = "RObOT1C&#357";
+//  WiFi 
+const char* ssid = "Lukrasta";
+const char* password = "Cycy12345";
 
-// -------- Flask Server --------
-String serverURL = "http://192.168.1.56:5000/api/bh1750";
+//  Flask Server 
+String serverURL = "http://192.168.100.4:5000/api/bh1750";
 
-// -------- OLED --------
+//  OLED 
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
 #define OLED_RESET -1
 #define SCREEN_ADDRESS 0x3C
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
 
-// -------- BH1750 --------
+//  BH1750 
 // Most modules use 0x23; try 0x5C if yours differs
 BH1750 lightMeter(0x23);
 
@@ -60,12 +59,12 @@ void loop() {
 
   uint16_t lux = lightMeter.readLightLevel();
 
-  // -------- Serial --------
+  //  Serial 
   Serial.print("Light: ");
   Serial.print(lux);
   Serial.println(" lx");
 
-  // -------- OLED --------
+  //  OLED 
   display.clearDisplay();
   display.setTextSize(1);
   display.setTextColor(SSD1306_WHITE);
@@ -78,7 +77,7 @@ void loop() {
 
   display.display();
 
-  // -------- Send to MongoDB --------
+  //  Send to MongoDB 
   if (WiFi.status() == WL_CONNECTED) {
     HTTPClient http;
     WiFiClient client;
@@ -102,5 +101,5 @@ void loop() {
     http.end();
   }
 
-  delay(1500);
+  delay(1000);
 }

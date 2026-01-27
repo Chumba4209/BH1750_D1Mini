@@ -6,14 +6,14 @@ app = Flask(__name__)
 
 # MongoDB connection
 client = MongoClient("localhost", 27017)
-db = client["C3"]
+db = client["D1_Mini"]
 collection_bh1750 = db["bh1750"]
 
 print("MongoDB connected:", client, db, collection_bh1750)
 
-# -------------------------------
+
 # POST: Receive BH1750 data
-# -------------------------------
+
 @app.route("/api/bh1750", methods=["POST"])
 def write_bh1750_data():
     try:
@@ -34,9 +34,9 @@ def write_bh1750_data():
         return jsonify({"error": str(e)}), 500
 
 
-# -------------------------------
+
 # GET: Fetch BH1750 data
-# -------------------------------
+
 @app.route("/api/bh1750", methods=["GET"])
 def get_bh1750_data():
     try:
